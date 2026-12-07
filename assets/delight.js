@@ -1,0 +1,84 @@
+// Delight layer: progress bar, glass nav, aurora, word rise, reveals, spotlight, magnetic + ripple buttons.
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+
+  // progress + nav glass
+  const bar = Object.assign(document.createElement('div'), { className: 'dl-progress' });
+  document.body.append(bar);
+  const nav = document.querySelector('.nav');
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const h = document.documentElement.scrollHeight - innerHeight;
+      bar.style.transform = `scaleX(${h > 0 ? scrollY / h : 0})`;
+      nav && nav.classList.toggle('dl-scrolled', scrollY > 12);
+      ticking = false;
+    });
+  };
+  addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // aurora
+  $$('.hero, #custom').forEach(s => {
+    const a = document.createElement('div'); a.className = 'dl-aurora'; a.setAttribute('aria-hidden', 'true');
+    a.innerHTML = '<i></i><i></i><i></i>'; s.prepend(a);
+  });
+
+  // hero headline: one blur-rise (text stays whole so the Hindi switch still works)
+  const h1 = document.querySelector('.hero h1');
+  if (h1 && !reduce) h1.classList.add('dl-word');
+
+  // reveals
+  if (!reduce && 'IntersectionObserver' in window) {
+    const targets = $$('main > section:not(.hero) h2, main > section:not(.hero) .section__lead, main > section:not(.hero) .card, main > section:not(.hero) .checks > li, .stats > *, .shot, #cform, .faq__items details, .pp__brief, .footer .wrap > *');
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('dl-in'); io.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .12 });
+    const groups = new Map();
+    targets.forEach(el => {
+      const p = el.parentElement; const n = groups.get(p) || 0; groups.set(p, n + 1);
+      el.style.setProperty('--d', `${Math.min(n, 6) * 80}ms`);
+      el.classList.add('dl-r'); io.observe(el);
+    });
+    setTimeout(() => targets.forEach(el => el.getBoundingClientRect().top < innerHeight && el.classList.add('dl-in')), 50);
+  }
+
+  // spotlight on glass cards
+  if (fine) $$('.card--plan, #cform, .stats > *').forEach(el => {
+    el.classList.add('dl-spot');
+    el.addEventListener('pointermove', e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`); el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    });
+  });
+
+  // buttons: magnetic on desktop, ripple everywhere
+  $$('.btn').forEach(b => {
+    if (fine && !reduce) {
+      b.addEventListener('pointermove', e => {
+        const r = b.getBoundingClientRect();
+        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    }
+    b.addEventListener('pointerdown', e => {
+      if (reduce) return;
+      const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
+      const d = Object.assign(document.createElement('span'), { className: 'dl-ripple' });
+      Object.assign(d.style, { width: s + 'px', height: s + 'px', left: e.clientX - r.left - s / 2 + 'px', top: e.clientY - r.top - s / 2 + 'px' });
+      b.append(d); setTimeout(() => d.remove(), 700);
+    });
+  });
+
+  // hero window: gentle 3D parallax with the pointer (desktop)
+  const win = document.querySelector('.hero .rw');
+  if (win && fine && !reduce) {
+    win.style.transition = 'transform .8s cubic-bezier(.22,1,.36,1)';
+    document.querySelector('.hero').addEventListener('pointermove', e => {
+      const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
+      win.style.transform = `perspective(1400px) rotateX(${-y * 3}deg) rotateY(${x * 4}deg)`;
+    });
+  }
+})();

@@ -1,0 +1,90 @@
+/* Delight layer: frosted glass, soft aurora, smooth reveals, tactile hover/tap. */
+:root { --ease-out: cubic-bezier(.22, 1, .36, 1); --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --glass: rgb(255 253 248 / .58); --glass-line: rgb(255 255 255 / .65); --glass-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 20px 50px -24px rgb(42 22 7 / .35); }
+
+/* scroll progress */
+.dl-progress { position: fixed; inset: 0 0 auto 0; height: 3px; z-index: 200; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, #7a1d2b, #c9a24a); pointer-events: none; }
+
+/* glass nav that floats and tightens on scroll */
+.nav { transition: background .5s var(--ease-out), box-shadow .5s var(--ease-out), backdrop-filter .5s; }
+.nav.dl-scrolled { background: rgb(250 246 238 / .62) !important; -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+  box-shadow: 0 1px 0 rgb(42 22 7 / .07), 0 10px 30px -18px rgb(42 22 7 / .35); }
+.nav__menu, .nav__panel { -webkit-backdrop-filter: saturate(1.5) blur(20px); backdrop-filter: saturate(1.5) blur(20px); }
+
+/* aurora blobs behind the hero and the custom section */
+.dl-aurora { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.dl-aurora i { position: absolute; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .32; will-change: transform; }
+.dl-aurora i:nth-child(1) { background: #c9a24a; top: -18vmax; left: -12vmax; animation: dl-drift 22s ease-in-out infinite alternate; }
+.dl-aurora i:nth-child(2) { background: #b8394d; top: -10vmax; right: -16vmax; opacity: .2; animation: dl-drift 26s ease-in-out -6s infinite alternate-reverse; }
+.dl-aurora i:nth-child(3) { background: #e8c98a; bottom: -24vmax; left: 30%; opacity: .28; animation: dl-drift 30s ease-in-out -12s infinite alternate; }
+@keyframes dl-drift { to { transform: translate3d(6vmax, 4vmax, 0) scale(1.12); } }
+.hero, #custom { position: relative; isolation: isolate; }
+.hero > .wrap, #custom > .wrap { position: relative; z-index: 1; }
+
+/* glass surfaces */
+.card--plan, #cform, .faq__items details, .stats > *, .lang {
+  background: var(--glass) !important; -webkit-backdrop-filter: saturate(1.5) blur(16px); backdrop-filter: saturate(1.5) blur(16px);
+  border: 1px solid var(--glass-line) !important; box-shadow: var(--glass-shadow); }
+#cform { padding: clamp(18px, 3vw, 32px); border-radius: 22px; }
+.rw { background: rgb(255 253 248 / .86); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); }
+.rw__row { transition: transform .5s var(--ease-out), box-shadow .5s var(--ease-out); }
+.rw__row:hover { transform: translateX(4px); box-shadow: 0 0 0 1px rgb(122 29 43 / .25), 0 8px 20px -12px rgb(122 29 43 / .5); }
+
+/* cursor spotlight sheen on glass cards (desktop) */
+.dl-spot { position: relative; overflow: hidden; }
+.dl-spot::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(255 255 255 / .55), transparent 45%); }
+.dl-spot:hover::after { opacity: 1; }
+.card--plan { transition: transform .6s var(--ease-out), box-shadow .6s var(--ease-out) !important; }
+@media (hover: hover) { .card--plan:hover { transform: translateY(-6px); box-shadow: 0 1px 0 rgb(255 255 255 / .7) inset, 0 34px 60px -28px rgb(122 29 43 / .45); } }
+
+/* buttons: sheen sweep, spring press, magnetic (JS) */
+.btn { position: relative; overflow: hidden; transition: transform .45s var(--ease-spring), box-shadow .45s var(--ease-out), background .3s !important; will-change: transform; }
+.btn::before { content: ""; position: absolute; top: 0; bottom: 0; width: 45%; left: -60%; transform: skewX(-20deg); pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent); transition: left .7s var(--ease-out); }
+.btn:hover::before { left: 120%; }
+.btn:active { transform: scale(.96) !important; transition-duration: .12s !important; }
+.dl-ripple { position: absolute; border-radius: 50%; transform: scale(0); background: rgb(255 255 255 / .45); pointer-events: none; animation: dl-ripple .7s var(--ease-out) forwards; }
+@keyframes dl-ripple { to { transform: scale(1); opacity: 0; } }
+.chips label { transition: transform .35s var(--ease-spring), background .25s, color .25s, border-color .25s; }
+.chips label:active { transform: scale(.94); }
+.chips label:has(input:checked) { animation: dl-pop .45s var(--ease-spring); }
+@keyframes dl-pop { 40% { transform: scale(1.08); } }
+input, textarea, select { transition: box-shadow .3s var(--ease-out), border-color .3s; }
+input:focus, textarea:focus, select:focus { box-shadow: 0 0 0 4px rgb(122 29 43 / .14) !important; }
+
+/* hero headline: words rise in */
+.dl-word { display: inline-block; opacity: 0; transform: translateY(.5em) rotate(2deg); filter: blur(6px);
+  animation: dl-rise .9s var(--ease-out) forwards; animation-delay: .15s; }
+@keyframes dl-rise { to { opacity: 1; transform: none; filter: none; } }
+
+/* scroll reveal */
+.dl-r { opacity: 0; transform: translateY(28px) scale(.985); filter: blur(4px);
+  transition: opacity .9s var(--ease-out), transform .9s var(--ease-out), filter .9s var(--ease-out); transition-delay: var(--d, 0ms); }
+.dl-r.dl-in { opacity: 1; transform: none; filter: none; }
+.shot.dl-r { transform: translateY(40px) rotate(-1.5deg) scale(.96); }
+.shot.dl-r.dl-in { transform: none; }
+.shot { transition: transform .8s var(--ease-out); }
+@media (hover: hover) { .shot:hover { transform: translateY(-6px) rotate(.6deg); } }
+
+/* FAQ open smoothly */
+.faq__items details { border-radius: 16px; padding-inline: 16px; margin-bottom: 10px; transition: background .3s; }
+.faq__items details::details-content { block-size: 0; overflow: hidden; transition: block-size .5s var(--ease-out), content-visibility .5s allow-discrete; }
+.faq__items details[open]::details-content { block-size: auto; }
+:root { interpolate-size: allow-keywords; }
+
+/* mobile: lighter blur, no spotlight, tap feedback */
+@media (max-width: 767px) {
+  .dl-aurora i { filter: blur(50px); opacity: .26; }
+  .card--plan, #cform, .faq__items details, .stats > * { -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+  .dl-spot::after { display: none; }
+  .card--plan:active { transform: scale(.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dl-aurora i, .dl-word, .chips label:has(input:checked) { animation: none !important; }
+  .dl-word { opacity: 1; transform: none; filter: none; }
+  .dl-r { opacity: 1 !important; transform: none !important; filter: none !important; transition: none !important; }
+  .btn::before { display: none; }
+}
