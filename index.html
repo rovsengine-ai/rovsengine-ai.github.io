@@ -17,7 +17,7 @@
 <meta name="page-type" content="software">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&family=Noto+Sans+Devanagari:wght@400..600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/system.css">
 <link rel="stylesheet" href="assets/ui/cards.css">
 <link rel="stylesheet" href="assets/motion/motion.css">
@@ -70,7 +70,7 @@
   #products .panel { --p-h: 196px; }
   .panel.ground-a, .panel.ground-b { display: grid; place-items: center; }
   .hero .hero__lead { color: var(--ink) !important; }
-  @media (max-width: 479px) { .nav__actions { display: none; } }
+  @media (max-width: 479px) { .nav__actions { display: none; } .nav__logo { font-size: 0; gap: 0; } }
   #cform { grid-template-columns: 1fr; }
   .shot { border-radius: 28px; overflow: hidden; box-shadow: 0 0 0 8px #1c1009, 0 30px 60px -30px rgb(0 0 0 / .6); background: #fffdf8; }
   .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
@@ -96,6 +96,10 @@
   .chips label:has(input:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
   .tel { display: flex; } .tel span { display: grid; place-items: center; padding: 0 12px; border: 1px solid var(--line); border-right: 0; border-radius: var(--r-sm, 10px) 0 0 var(--r-sm, 10px); background: var(--surface); }
   .tel input { border-top-left-radius: 0 !important; border-bottom-left-radius: 0 !important; }
+  .lang { display: inline-flex; border: 1px solid var(--line); border-radius: 99px; padding: 3px; gap: 2px; margin-right: 8px; }
+  .lang button { border: 0; background: none; font: 500 13px/1 var(--font-text); color: var(--ink); min-height: 34px; min-width: 40px; padding: 0 10px; border-radius: 99px; cursor: pointer; }
+  .lang button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+  html[lang="hi"] body { font-family: var(--font-text), "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
 </style>
 </head>
 <body>
@@ -132,6 +136,7 @@
     <div class="nav__actions">
       <a class="btn btn--primary" href="pay/?src=site-nav">Buy the app</a>
     </div>
+    <div class="lang" role="group" aria-label="Language / भाषा"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="hi" aria-pressed="false">हिंदी</button></div>
     <button class="nav__toggle" type="button" aria-expanded="false" aria-label="Menu"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
   </div>
 </header>
@@ -341,6 +346,23 @@
     ok.innerHTML = 'WhatsApp is opening with your brief. If it did not open, <a class="link" target="_blank" rel="noopener" href="' + url + '">open it here</a>.';
     window.open(url, '_blank', 'noopener');
   }, true);
+})();
+</script>
+<script>
+(function () {
+  var HI = {"Skip to content":"मुख्य भाग पर जाएँ","Products":"प्रोडक्ट्स","Catalogue":"कैटलॉग","Booking":"बुकिंग","Jewellery shop app":"ज्वैलरी शॉप ऐप","₹5,000 one-time, order online":"₹5,000 एक बार, ऑनलाइन ऑर्डर","Your app idea":"आपका ऐप आइडिया","Online orders":"ऑनलाइन ऑर्डर","Payments":"पेमेंट","Send on WhatsApp":"WhatsApp पर भेजें","Custom business app":"कस्टम बिज़नेस ऐप","Written quote before you pay":"पेमेंट से पहले लिखित कोटेशन","How to order":"ऑर्डर कैसे करें","Custom app":"कस्टम ऐप","Questions":"सवाल","Buy the app":"ऐप खरीदें","12+ jewellers went live this month":"इस महीने 12+ ज्वैलर्स की ऐप लाइव","Your jewellery shop's own app":"आपकी ज्वैलरी दुकान की अपनी ऐप","Live gold and silver rates, your catalogue and orders from home, under your shop's name and logo. ₹5,000 once, no monthly fee. Other businesses get a custom app, quoted first.":"लाइव सोना-चाँदी रेट, आपका कैटलॉग और घर बैठे ऑर्डर — आपकी दुकान के नाम और लोगो के साथ। सिर्फ़ ₹5,000 एक बार, कोई मासिक फ़ीस नहीं। दूसरे बिज़नेस के लिए कस्टम ऐप, पहले कोटेशन।","Buy the app for ₹5,000":"₹5,000 में ऐप खरीदें","Plan a custom app":"कस्टम ऐप प्लान करें","Live rate":"लाइव रेट","▲ updated now":"▲ अभी अपडेट","Orders":"ऑर्डर","Offers":"ऑफ़र्स","Tonight, after closing":"आज रात, दुकान बंद होने के बाद","Booked from home · 9:12 pm":"घर से बुक · रात 9:12","Confirmed":"कन्फ़र्म","Instalment paid · 10:05 pm":"किश्त जमा · रात 10:05","Paid":"जमा","Asked for a video call · 11:00 pm":"वीडियो कॉल माँगा · रात 11:00","New order":"नया ऑर्डर","Two ways to get your app.":"ऐप पाने के दो तरीके।","A fixed price for jewellers, a written quote for everyone else.":"ज्वैलर्स के लिए फ़िक्स दाम, बाकी सबके लिए लिखित कोटेशन।","one-time, setup included":"एक बार, सेटअप शामिल","Your shop name, logo and colours":"आपकी दुकान का नाम, लोगो और रंग","Live gold and silver rates with rate alerts":"लाइव सोना-चाँदी रेट और रेट अलर्ट","Add a gold scheme, khata, GST bill or repair tracking":"गोल्ड स्कीम, खाता, GST बिल या रिपेयर ट्रैकिंग जोड़ें","On quote":"कोटेशन पर","priced by the features you need":"फ़ीचर्स के हिसाब से दाम","Shops, restaurants, salons, clinics, coaching and services":"दुकान, रेस्टोरेंट, सैलून, क्लिनिक, कोचिंग और सर्विसेज़","Orders, bookings, payments, loyalty and billing":"ऑर्डर, बुकिंग, पेमेंट, लॉयल्टी और बिलिंग","Price and timeline in writing before any payment":"पेमेंट से पहले दाम और समय लिखित में","Ordering takes four steps.":"ऑर्डर बस चार स्टेप में।","One page, no calls, no paperwork.":"एक पेज, ना कॉल, ना कागज़ी काम।","Fill in your shop.":"दुकान की जानकारी भरें।","Shop name, your name, WhatsApp number and address; a Maps pin and Instagram are optional.":"दुकान का नाम, आपका नाम, WhatsApp नंबर और पता; Maps पिन और Instagram चाहें तो।","Pick the features.":"फ़ीचर्स चुनें।","Tap what you want or take the Popular pack, and write anything extra in the \"Aur kuch?\" box.":"जो चाहिए टैप करें या Popular pack लें, और कुछ एक्स्ट्रा \"Aur kuch?\" बॉक्स में लिखें।","Pay with Razorpay.":"Razorpay से पेमेंट करें।","UPI, GPay, PhonePe, card or netbanking; it confirms at once, no screenshot needed.":"UPI, GPay, PhonePe, कार्ड या नेटबैंकिंग; तुरंत कन्फ़र्म, स्क्रीनशॉट की ज़रूरत नहीं।","Send on WhatsApp.":"WhatsApp पर भेजें।","Your details arrive typed out; attach your logo and photos and we start building.":"आपकी डिटेल्स पहले से टाइप होंगी; लोगो और फ़ोटो लगाइए, हम ऐप बनाना शुरू करेंगे।","rupees, paid once":"रुपये, एक बार","hours to cancel for a full refund":"घंटे में कैंसल करें, पूरा रिफ़ंड","working days at most to deliver":"वर्किंग दिन में डिलीवरी","Start my order":"मेरा ऑर्डर शुरू करें","Plan a custom app.":"कस्टम ऐप प्लान करें।","Fill this in and WhatsApp opens with your brief typed out.":"यह भरें, WhatsApp आपकी जानकारी के साथ खुल जाएगा।","We send the price and timeline in writing before you pay anything.":"पेमेंट से पहले हम दाम और समय लिखित में भेजते हैं।","We usually reply on WhatsApp the same day.":"हम आमतौर पर उसी दिन WhatsApp पर जवाब देते हैं।","The form goes straight to WhatsApp. This website keeps nothing.":"फ़ॉर्म सीधे WhatsApp पर जाता है। वेबसाइट कुछ सेव नहीं करती।","Catalogue and online orders":"कैटलॉग और ऑनलाइन ऑर्डर","Appointments and payments":"अपॉइंटमेंट और पेमेंट","Billing, khata, admin panel":"बिलिंग, खाता, एडमिन पैनल","Your name":"आपका नाम","Write your name.":"अपना नाम लिखें।","Business name":"बिज़नेस का नाम","Write your business name.":"बिज़नेस का नाम लिखें।","Business type":"बिज़नेस का प्रकार","Choose one":"चुनें","Jewellery shop":"ज्वैलरी शॉप","Retail or kirana":"रिटेल या किराना","Clothing or boutique":"कपड़े या बुटीक","Restaurant, café or sweets":"रेस्टोरेंट, कैफ़े या मिठाई","Salon or spa":"सैलून या स्पा","Clinic or pharmacy":"क्लिनिक या फ़ार्मेसी","Coaching or school":"कोचिंग या स्कूल","Services or repair":"सर्विस या रिपेयर","Other":"अन्य","Choose your type of business.":"अपने बिज़नेस का प्रकार चुनें।","City":"शहर","Write your city.":"अपना शहर लिखें।","WhatsApp number":"WhatsApp नंबर","Write a 10-digit mobile number, starting with 6, 7, 8 or 9.":"10 अंकों का मोबाइल नंबर लिखें (6, 7, 8 या 9 से शुरू)।","Features you need":"ज़रूरी फ़ीचर्स","Billing and GST":"बिलिंग और GST","Khata":"खाता","Loyalty":"लॉयल्टी","Admin panel":"एडमिन पैनल","What should the app do?":"ऐप क्या-क्या करे?","Pick a feature or write a line about your app.":"कोई फ़ीचर चुनें या ऐप के बारे में एक लाइन लिखें।","Send my brief on WhatsApp":"WhatsApp पर जानकारी भेजें","Questions jewellers ask":"ज्वैलर्स के सवाल","Payment methods":"पेमेंट के तरीके","UPI apps such as GPay, PhonePe and Paytm, debit and credit cards, and netbanking, all through Razorpay's checkout. We never see your card or UPI PIN.":"GPay, PhonePe, Paytm जैसे UPI ऐप, डेबिट/क्रेडिट कार्ड और नेटबैंकिंग — सब Razorpay चेकआउट से। हम आपका कार्ड या UPI PIN कभी नहीं देखते।","Delivery of your app":"ऐप की डिलीवरी","Online: we share your app and setup help on WhatsApp. Timelines are in our":"ऑनलाइन: ऐप और सेटअप मदद WhatsApp पर भेजते हैं। समय-सीमा देखें हमारी","delivery policy":"डिलीवरी पॉलिसी","Refunds":"रिफ़ंड","Yes. Cancel within 24 hours of paying for a full refund. The rest is in our":"हाँ। पेमेंट के 24 घंटे के अंदर कैंसल करें, पूरा रिफ़ंड। बाकी जानकारी हमारी","refund policy":"रिफ़ंड पॉलिसी","Apps for other businesses":"दूसरे बिज़नेस के लिए ऐप","Yes. Send your brief through the":"हाँ। अपनी जानकारी भेजें","custom app form":"कस्टम ऐप फ़ॉर्म","and we quote on WhatsApp before you pay.":"से, हम पेमेंट से पहले WhatsApp पर कोटेशन भेजेंगे।","Order in four steps tonight. Full refund within 24 hours.":"आज ही चार स्टेप में ऑर्डर करें। 24 घंटे में पूरा रिफ़ंड।","Mobile apps for jewellery shops and small businesses. Bengaluru, Karnataka.":"ज्वैलरी दुकानों और छोटे बिज़नेस के लिए मोबाइल ऐप। बेंगलुरु, कर्नाटक।","Company":"कंपनी","About us":"हमारे बारे में","Contact us":"संपर्क करें","Policies":"पॉलिसी","Terms and conditions":"नियम और शर्तें","Privacy policy":"प्राइवेसी पॉलिसी","Refunds and cancellation":"रिफ़ंड और कैंसलेशन","Shipping and delivery":"शिपिंग और डिलीवरी","Privacy":"प्राइवेसी","Terms":"शर्तें","Payments secured by Razorpay":"पेमेंट Razorpay से सुरक्षित"};
+  var nodes = [], walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) { var n = walker.currentNode, k = n.nodeValue.replace(/\s+/g, ' ').trim(); if (HI[k]) nodes.push([n, n.nodeValue, n.nodeValue.replace(k, HI[k])]); }
+  function set(l) {
+    nodes.forEach(function (x) { x[0].nodeValue = l === 'hi' ? x[2] : x[1]; });
+    document.documentElement.lang = l;
+    document.querySelectorAll('.lang button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+    try { localStorage.setItem('rovs-lang', l); localStorage.setItem('rp_lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('.lang button').forEach(function (b) { b.addEventListener('click', function () { set(b.dataset.lang); }); });
+  var saved = null; try { saved = localStorage.getItem('rovs-lang'); } catch (e) {}
+  var q = new URLSearchParams(location.search).get('lang');
+  if (q === 'hi' || saved === 'hi') set('hi');
 })();
 </script>
 </body>
