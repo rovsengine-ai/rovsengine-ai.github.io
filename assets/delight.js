@@ -54,15 +54,8 @@
     });
   });
 
-  // buttons: magnetic on desktop, ripple everywhere
+  // buttons: ripple on mouse press
   $$('.btn').forEach(b => {
-    if (fine && !reduce) {
-      b.addEventListener('pointermove', e => {
-        const r = b.getBoundingClientRect();
-        b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .18}px, ${(e.clientY - r.top - r.height / 2) * .3}px)`;
-      });
-      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
-    }
     b.addEventListener('pointerdown', e => {
       // mouse only: on iPhone a DOM change during a tap turns the tap into a hover and the link never opens
       if (reduce || e.pointerType !== 'mouse') return;
@@ -105,4 +98,12 @@
     scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
     history.pushState(null, '', '#' + id);
   });
+
+  // order links: always open the order page, on every browser, whatever else is on the page
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href*="/pay/"]');
+    if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    e.preventDefault();
+    window.location.assign(a.href);
+  }, true);
 })();
