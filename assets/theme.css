@@ -26,7 +26,9 @@ hr, .section + .section { border-color: var(--buttercream); }
   background: var(--blueberry) !important; color: var(--meringue) !important;
 }
 :is(.nav, body > header, .footer) :is(a:not(.btn), p, span, h2, h3, h4, li, small, b, strong) { color: inherit; }
-.nav .lang button[aria-pressed="true"] { background: var(--meringue); color: var(--blueberry); }
+.nav .lang { background: var(--buttercream) !important; border-color: var(--buttercream) !important; }
+.nav .lang button { color: var(--blueberry) !important; font-weight: 600; }
+.nav .lang button[aria-pressed="true"] { background: var(--blueberry) !important; color: var(--meringue) !important; }
 
 /* Blueberry deep cards: plans, nav menus, the order-screen mockup */
 .card--plan, .nav__menu, .nav__panel, .rw, .pp__brief, .stats > * {
@@ -81,20 +83,14 @@ hr, .section + .section { border-color: var(--buttercream); }
 .dl-progress { background: var(--strawberry); }
 .dl-aurora i:nth-child(1) { background: var(--buttercream); } .dl-aurora i:nth-child(2) { background: var(--strawberry); } .dl-aurora i:nth-child(3) { background: var(--buttercream); }
 
-/* Bold lettering: Creepster (Google Fonts, linked in each page head) */
-:root { --font-bold: "Creepster", "Finger Paint", cursive; }
+/* Bold lettering: Satoshi Bold */
+:root { --font-bold: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; }
 h1, h2, h3, h4, h5, h6, .t-h1, .t-h2, .t-h3, .t-card, strong, b,
 header > a, .btn, .pp__brief .go, .pp__phone header, .rw__rate em, .rw__tag {
-  font-family: var(--font-bold) !important; font-weight: 400 !important;
-  letter-spacing: .015em !important; line-height: 1.25; font-synthesis: none;
+  font-family: var(--font-bold) !important; font-weight: 700 !important;
+  letter-spacing: -.01em !important; line-height: 1.25; font-synthesis: none;
 }
-:is(h1, .t-h1) { font-size: calc(var(--t-h1, 28px) * 1.04); word-spacing: .06em; }
-:is(h2, .t-h2) { font-size: calc(var(--t-h2, 18px) * 1.05); word-spacing: .05em; }
-:is(h3, h4, h5, h6, .t-card), strong, b { font-size: 1.08em; }
-.btn { font-size: 1.05em; letter-spacing: .03em !important; }
-/* a soft edge keeps thin script strokes crisp on both grounds */
-:is(h1, h2, .t-h1, .t-h2) { text-shadow: 0 1px 0 rgb(255 255 255 / .35); }
-:is(.card, #cform, .faq__items details, .stats > *, .kv, .rw, .pp__brief, .btn--primary, header) :is(h1, h2, h3, h4, strong, b, a, *) { text-shadow: 0 1px 1px rgb(0 0 0 / .18); }
+.btn { letter-spacing: 0 !important; }
 
 /* Body text: Satoshi variable (Indian Type Foundry, ITF Free Font License), local file */
 @font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Variable.ttf") format("truetype"); font-weight: 300 900; font-style: normal; font-display: swap; }
