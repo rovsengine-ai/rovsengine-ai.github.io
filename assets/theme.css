@@ -97,3 +97,11 @@ header > a, .btn, .pp__brief .go, .pp__phone header, .rw__rate em, .rw__tag {
 :root { --font-text: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: var(--font-text); }
 body, input, textarea, select, button { font-family: var(--font-text); }
 html[lang="hi"] body { font-family: "Satoshi", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+
+/* stats boxes: padded, rounded, lift on hover */
+.stats > * { padding: 18px 20px !important; border-radius: 18px !important; gap: 6px !important;
+  transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1), opacity .9s, filter .9s !important; }
+.stats > *.dl-in, .stats > *:not(.dl-r) { transform: none; }
+.stats .t-stat { color: var(--meringue); font-weight: 700; }
+.stats .muted { color: var(--buttercream) !important; }
+@media (hover: hover) { .stats > *:hover { transform: translateY(-6px) !important; box-shadow: 0 26px 46px -24px rgb(44 63 112 / .7) !important; } }

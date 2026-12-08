@@ -78,7 +78,10 @@
     win.style.transition = 'transform .8s cubic-bezier(.22,1,.36,1)';
     document.querySelector('.hero').addEventListener('pointermove', e => {
       const x = e.clientX / innerWidth - .5, y = e.clientY / innerHeight - .5;
-      win.style.transform = `perspective(1400px) rotateX(${-y * 3}deg) rotateY(${x * 4}deg)`;
+      // keep the CSS centring (translateX(-50%) from 640px up) and add the tilt on top of it
+      const centre = matchMedia('(min-width: 640px)').matches ? 'translateX(-50%) ' : '';
+      win.style.transform = `${centre}perspective(1400px) rotateX(${-y * 3}deg) rotateY(${x * 4}deg)`;
     });
+    document.querySelector('.hero').addEventListener('pointerleave', () => { win.style.transform = ''; });
   }
 })();
