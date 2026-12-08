@@ -64,7 +64,8 @@
       b.addEventListener('pointerleave', () => { b.style.transform = ''; });
     }
     b.addEventListener('pointerdown', e => {
-      if (reduce) return;
+      // mouse only: on iPhone a DOM change during a tap turns the tap into a hover and the link never opens
+      if (reduce || e.pointerType !== 'mouse') return;
       const r = b.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
       const d = Object.assign(document.createElement('span'), { className: 'dl-ripple' });
       Object.assign(d.style, { width: s + 'px', height: s + 'px', left: e.clientX - r.left - s / 2 + 'px', top: e.clientY - r.top - s / 2 + 'px' });
@@ -84,4 +85,24 @@
     });
     document.querySelector('.hero').addEventListener('pointerleave', () => { win.style.transform = ''; });
   }
+
+  // in-page links (#custom, #how, ...): scroll ourselves so it works the same on iPhone, Android and laptops,
+  // clear of the fixed header; "#custom" lands on the form so "Your name" is on screen
+  const navH = () => (document.querySelector('.nav')?.getBoundingClientRect().height || 72) + 24;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    const id = a.getAttribute('href').slice(1);
+    if (!id || id === 'top') return;
+    let t = document.getElementById(id);
+    if (!t) return;
+    if (id === 'custom') t = document.getElementById('cform') || t;
+    e.preventDefault();
+    document.querySelector('.nav.is-open .nav__toggle, .nav.is-open [aria-expanded="true"]')?.click();
+    t.classList.add('dl-in');   // reveal it now; offsetTop ignores the reveal's slide so the stop is exact
+    let y = 0; for (let el = t; el; el = el.offsetParent) y += el.offsetTop;
+    y -= navH();
+    scrollTo({ top: Math.max(0, y), behavior: reduce ? 'auto' : 'smooth' });
+    history.pushState(null, '', '#' + id);
+  });
 })();

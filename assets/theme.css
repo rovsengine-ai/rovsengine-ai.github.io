@@ -1,107 +1,112 @@
-/* Dessert theme: Meringue page, Blueberry structure, Strawberry focus, Buttercream soft cards. Linked last on every page. */
+/* Gold & brown theme, matching the order page (/pay): dark espresso page, gold accents, cream text,
+   Bodoni Moda headings, Manrope text. Linked last on every page. */
 :root {
-  --meringue: #e8ebed;     /* page background; text inside Blueberry/Strawberry */
-  --blueberry: #2c3f70;    /* nav, footer, text on light, deep cards */
-  --strawberry: #a5231c;   /* CTAs, badges, focal boxes, links on light */
-  --buttercream: #c8d4e5;  /* soft cards, dividers, borders, hover */
-  --box-shadow: 0 14px 34px -18px rgb(44 63 112 / .45);
+  --espresso: #120c09;     /* page background */
+  --cocoa: #1d1410;        /* header, footer, alternate sections */
+  --walnut: #2a1d15;       /* cards and boxes */
+  --cream: #fff3d6;        /* text */
+  --sand: #c9b48f;         /* secondary text */
+  --gold: #e6b85c;         /* accent, links, highlights */
+  --gold-hi: #ffe3a1;      /* light gold */
+  --gold-lo: #a8772b;      /* deep gold, borders */
+  --gold-grad: linear-gradient(135deg, #ffe3a1 0%, #e6b85c 45%, #a8772b 100%);
+  --gold-line: rgb(230 184 92 / .28);
+  --box-shadow: 0 18px 40px -22px rgb(0 0 0 / .8);
 
-  --p-bg: var(--meringue); --p-surface: var(--buttercream); --p-ink: var(--blueberry); --p-muted: var(--blueberry);
-  --p-accent: var(--strawberry); --p-accent-ink: var(--meringue); --p-action: var(--strawberry); --p-action-ink: var(--meringue);
-  --p-inv-bg: var(--blueberry); --p-inv-surface: var(--blueberry); --p-inv-ink: var(--meringue); --p-inv-muted: var(--buttercream);
-  --p-inv-accent: var(--meringue); --p-inv-accent-ink: var(--blueberry); --p-inv-action: var(--strawberry); --p-inv-action-ink: var(--meringue);
-  --ground-bg: var(--buttercream); --ground-surface: var(--buttercream); --ground-ink: var(--blueberry); --ground-muted: var(--blueberry); --ground-accent: var(--strawberry);
-  --glass: var(--buttercream); --glass-line: var(--buttercream); --glass-shadow: var(--box-shadow);
+  --p-bg: var(--espresso); --p-surface: var(--cocoa); --p-ink: var(--cream); --p-muted: var(--sand);
+  --p-accent: var(--gold); --p-accent-ink: var(--espresso); --p-action: var(--gold); --p-action-ink: var(--espresso);
+  --p-inv-bg: var(--cocoa); --p-inv-surface: var(--walnut); --p-inv-ink: var(--cream); --p-inv-muted: var(--sand);
+  --p-inv-accent: var(--gold); --p-inv-accent-ink: var(--espresso); --p-inv-action: var(--gold); --p-inv-action-ink: var(--espresso);
+  --ground-bg: var(--cocoa); --ground-surface: var(--walnut); --ground-ink: var(--cream); --ground-muted: var(--sand); --ground-accent: var(--gold);
+  --glass: var(--walnut); --glass-line: var(--gold-line); --glass-shadow: var(--box-shadow);
+
+  --serif: "Bodoni Moda", Georgia, "Times New Roman", serif;
+  --font-text: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: var(--serif);
 }
-body { background: var(--meringue); color: var(--blueberry); }
-a:not(.btn) { color: var(--strawberry); }
-strong, b { color: var(--strawberry); }
-hr, .section + .section { border-color: var(--buttercream); }
-
-/* Blueberry structure: navbar, policy-page header, footer */
-.nav, .nav.dl-scrolled, body > header, .footer {
-  --bg: var(--blueberry); --surface: var(--blueberry); --ink: var(--meringue); --muted: var(--buttercream);
-  --accent: var(--meringue); --action: var(--strawberry); --action-ink: var(--meringue);
-  --line: rgb(200 212 229 / .3); --line-strong: rgb(200 212 229 / .5);
-  background: var(--blueberry) !important; color: var(--meringue) !important;
-}
-:is(.nav, body > header, .footer) :is(a:not(.btn), p, span, h2, h3, h4, li, small, b, strong) { color: inherit; }
-.nav .lang { background: var(--buttercream) !important; border-color: var(--buttercream) !important; }
-.nav .lang button { color: var(--blueberry) !important; font-weight: 600; }
-.nav .lang button[aria-pressed="true"] { background: var(--blueberry) !important; color: var(--meringue) !important; }
-
-/* Blueberry deep cards: plans, nav menus, the order-screen mockup */
-.card--plan, .nav__menu, .nav__panel, .rw, .pp__brief, .stats > * {
-  --bg: var(--blueberry); --surface: var(--blueberry); --card: var(--blueberry);
-  --ink: var(--meringue); --muted: var(--buttercream); --accent: var(--meringue); --accent-ink: var(--blueberry);
-  --action: var(--strawberry); --action-ink: var(--meringue);
-  --line: rgb(200 212 229 / .3); --line-strong: rgb(200 212 229 / .5);
-  background: var(--blueberry) !important; color: var(--meringue) !important;
-  border: 1px solid var(--buttercream) !important; box-shadow: var(--box-shadow);
-}
-/* Strawberry focal box: the featured plan */
-.card--plan.is-featured { --bg: var(--strawberry); --card: var(--strawberry); --action: var(--meringue); --action-ink: var(--strawberry); background: var(--strawberry) !important; }
-:is(.card--plan, .nav__menu, .rw, .pp__brief, .stats > *) :is(h1, h2, h3, h4, p, b, strong, li, span, small, a:not(.btn), svg) { color: inherit; }
-
-/* Buttercream soft cards: form, FAQ, policy info boxes, plain cards */
-.card:not(.card--open):not(.card--plan), #cform, .faq__items details, .kv, .box {
-  --bg: var(--buttercream); --surface: var(--meringue); --card: var(--buttercream);
-  --ink: var(--blueberry); --muted: var(--blueberry); --accent: var(--strawberry); --accent-ink: var(--meringue);
-  --action: var(--strawberry); --action-ink: var(--meringue);
-  --line: rgb(44 63 112 / .18); --line-strong: rgb(44 63 112 / .32);
-  background: var(--buttercream) !important; color: var(--blueberry) !important;
-  border: 1px solid rgb(44 63 112 / .18) !important; box-shadow: var(--box-shadow);
-}
-.kv span { color: var(--blueberry) !important; }
-.faq__items details:hover { background: var(--meringue) !important; }
-
-/* mock order window details */
-.rw__bar, .rw__bar b, .rw__main h4, .rw__row span, .rw__rate small, .rw__nav span, .pp__brief span { color: var(--buttercream) !important; }
-.rw__row b, .rw__rate b { color: var(--meringue) !important; }
-.rw__rate, .rw__row { background: rgb(200 212 229 / .12) !important; box-shadow: 0 0 0 1px rgb(200 212 229 / .25) !important; }
-.rw__rate em, .rw__tag { color: var(--meringue) !important; background: rgb(200 212 229 / .2) !important; }
-.rw__nav span.on, .rw__tag--new { background: var(--strawberry) !important; color: var(--meringue) !important; }
-.rw__bar i { background: var(--buttercream); }
-.pp__brief span::before { background: var(--strawberry); }
-
-/* buttons: Strawberry CTAs, Buttercream-outlined secondary */
-.btn, .btn--primary { background: var(--strawberry); color: var(--meringue) !important; border-color: var(--strawberry); }
-.btn--primary:hover { background: color-mix(in oklab, var(--strawberry) 85%, var(--blueberry)); }
-.btn--secondary { background: var(--meringue) !important; color: var(--blueberry) !important; border: 1px solid var(--blueberry) !important; }
-.btn--secondary:hover { background: var(--buttercream) !important; }
-.card--plan.is-featured .btn--primary { background: var(--meringue); color: var(--strawberry) !important; }
-.pp__brief .go { background: var(--strawberry); color: var(--meringue); }
-
-/* form fields */
-#cform :is(input:not([type="checkbox"]), textarea, select) { background: var(--meringue) !important; color: var(--blueberry) !important; border-color: var(--blueberry) !important; }
-#cform .tel span { background: var(--meringue); color: var(--blueberry) !important; border-color: var(--blueberry); }
-#cform .chips label { background: var(--meringue); color: var(--blueberry); border-color: var(--blueberry); }
-#cform .chips label:hover { background: var(--buttercream); }
-#cform .chips label:has(input:checked) { background: var(--strawberry); color: var(--meringue); border-color: var(--strawberry); }
-#cform .field__error { color: var(--strawberry) !important; }
-:focus-visible { outline-color: var(--strawberry); }
-.dl-progress { background: var(--strawberry); }
-.dl-aurora i:nth-child(1) { background: var(--buttercream); } .dl-aurora i:nth-child(2) { background: var(--strawberry); } .dl-aurora i:nth-child(3) { background: var(--buttercream); }
-
-/* Bold lettering: Satoshi Bold */
-:root { --font-bold: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; }
-h1, h2, h3, h4, h5, h6, .t-h1, .t-h2, .t-h3, .t-card, strong, b,
-header > a, .btn, .pp__brief .go, .pp__phone header, .rw__rate em, .rw__tag {
-  font-family: var(--font-bold) !important; font-weight: 700 !important;
-  letter-spacing: -.01em !important; line-height: 1.25; font-synthesis: none;
-}
-.btn { letter-spacing: 0 !important; }
-
-/* Body text: Satoshi variable (Indian Type Foundry, ITF Free Font License), local file */
-@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Variable.ttf") format("truetype"); font-weight: 300 900; font-style: normal; font-display: swap; }
-:root { --font-text: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: var(--font-text); }
+html, body { background: var(--espresso); color: var(--cream); }
 body, input, textarea, select, button { font-family: var(--font-text); }
-html[lang="hi"] body { font-family: "Satoshi", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+html[lang="hi"] body { font-family: "Manrope", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
+a:not(.btn) { color: var(--gold); }
+strong, b { color: var(--gold-hi); font-weight: 700; }
+::selection { background: var(--gold); color: var(--espresso); }
+
+/* headings: Bodoni Moda, like the order page */
+h1, h2, h3, .t-h1, .t-h2, .t-h3 { font-family: var(--serif) !important; font-weight: 500 !important; letter-spacing: -.01em !important; color: var(--cream); }
+h1, .t-h1 { line-height: 1.04; } h2, .t-h2 { line-height: 1.1; }
+h4, h5, h6, .t-card { font-family: var(--font-text) !important; font-weight: 700 !important; }
+h1 em, h2 em { font-style: italic; color: var(--gold); }
+
+/* header, policy-page header bar, footer */
+.nav, .nav.dl-scrolled, body > header, .footer {
+  --bg: var(--cocoa); --surface: var(--walnut); --ink: var(--cream); --muted: var(--sand);
+  --line: var(--gold-line); --line-strong: rgb(230 184 92 / .45);
+  background: var(--cocoa) !important; color: var(--cream) !important; border-color: var(--gold-line) !important;
+}
+.nav.dl-scrolled { background: rgb(29 20 16 / .85) !important; }
+:is(.nav, body > header, .footer) :is(a:not(.btn), p, span, li, small) { color: inherit; }
+:is(.nav, body > header) > a, .nav__logo { color: var(--gold-hi) !important; }
+.footer h3 { color: var(--gold) !important; font-family: var(--font-text) !important; font-weight: 700 !important; font-size: 13px; letter-spacing: .08em !important; text-transform: uppercase; }
+.nav .lang { background: var(--walnut) !important; border: 1px solid var(--gold-line) !important; }
+.nav .lang button { color: var(--sand) !important; font-weight: 600; }
+.nav .lang button[aria-pressed="true"] { background: var(--gold-grad) !important; color: var(--espresso) !important; }
+
+/* cards and boxes: walnut with a thin gold edge */
+.card:not(.card--open), .card--plan, #cform, .faq__items details, .stats > *, .nav__menu, .nav__panel, .kv, .box, .rw, .pp__brief {
+  --bg: var(--walnut); --surface: var(--cocoa); --card: var(--walnut);
+  --ink: var(--cream); --muted: var(--sand); --accent: var(--gold); --accent-ink: var(--espresso);
+  --action: var(--gold); --action-ink: var(--espresso);
+  --line: var(--gold-line); --line-strong: rgb(230 184 92 / .45);
+  background: var(--walnut) !important; color: var(--cream) !important;
+  border: 1px solid var(--gold-line) !important; box-shadow: var(--box-shadow);
+}
+.card--plan.is-featured { border-color: var(--gold) !important; box-shadow: 0 0 0 1px var(--gold), var(--box-shadow) !important; }
+:is(.card, #cform, .faq__items details, .stats > *, .nav__menu, .kv, .rw, .pp__brief) :is(h1, h2, h3, h4, p, li, label, legend, summary, span, small, svg) { color: inherit; }
+.kv span { color: var(--sand) !important; }
+.faq__items details:hover { border-color: rgb(230 184 92 / .5) !important; }
+.muted, .t-small.muted { color: var(--sand); }
+
+/* the order-screen mockup in the hero */
+.rw__bar, .rw__main h4, .rw__row span, .rw__rate small, .rw__nav span, .pp__brief span { color: var(--sand) !important; }
+.rw__bar b, .rw__row b, .rw__rate b { color: var(--cream) !important; }
+.rw__rate, .rw__row { background: var(--cocoa) !important; box-shadow: 0 0 0 1px var(--gold-line) !important; }
+.rw__rate em, .rw__tag { color: var(--gold-hi) !important; background: rgb(230 184 92 / .14) !important; }
+.rw__nav span.on, .rw__tag--new { background: var(--gold-grad) !important; color: var(--espresso) !important; }
+.rw__bar i { background: var(--gold-lo); }
+.pp__brief span::before { background: var(--gold); }
+
+/* buttons: gold gradient pill, like the order page */
+.btn, .btn--primary { background: var(--gold-grad) !important; color: var(--espresso) !important; border: 0 !important; font-weight: 800 !important;
+  box-shadow: 0 10px 30px -8px rgb(230 184 92 / .55), inset 0 1px 0 rgb(255 255 255 / .5); }
+.btn--primary:hover { box-shadow: 0 14px 40px -6px rgb(230 184 92 / .75), inset 0 1px 0 rgb(255 255 255 / .5); }
+.btn--secondary { background: transparent !important; color: var(--gold-hi) !important; border: 1px solid var(--gold) !important; box-shadow: none; }
+.btn--secondary:hover { background: rgb(230 184 92 / .1) !important; }
+.pp__brief .go { background: var(--gold-grad); color: var(--espresso); }
+
+/* form */
+#cform :is(input:not([type="checkbox"]), textarea, select) { background: var(--espresso) !important; color: var(--cream) !important; border: 1px solid var(--gold-line) !important; }
+#cform :is(input, textarea, select):focus { border-color: var(--gold) !important; box-shadow: 0 0 0 4px rgb(230 184 92 / .18) !important; }
+#cform select option { background: var(--walnut); color: var(--cream); }
+#cform .tel span { background: var(--cocoa); color: var(--gold-hi) !important; border-color: var(--gold-line); }
+#cform .chips label { background: var(--espresso); color: var(--cream); border-color: var(--gold-line); }
+#cform .chips label:hover { border-color: var(--gold); }
+#cform .chips label:has(input:checked) { background: var(--gold-grad); color: var(--espresso); border-color: var(--gold); }
+#cform .field__error { color: #ff9b8a !important; }
+:focus-visible { outline-color: var(--gold); }
+.dl-progress { background: var(--gold-grad); }
+.dl-aurora i:nth-child(1) { background: var(--gold-lo); } .dl-aurora i:nth-child(2) { background: #6b3a1c; } .dl-aurora i:nth-child(3) { background: var(--gold); }
+.dl-aurora i { opacity: .18 !important; }
+.dl-spot::after { background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgb(255 227 161 / .12), transparent 45%); }
 
 /* stats boxes: padded, rounded, lift on hover */
 .stats > * { padding: 18px 20px !important; border-radius: 18px !important; gap: 6px !important;
   transition: transform .5s cubic-bezier(.22,1,.36,1), box-shadow .5s cubic-bezier(.22,1,.36,1), opacity .9s, filter .9s !important; }
 .stats > *.dl-in, .stats > *:not(.dl-r) { transform: none; }
-.stats .t-stat { color: var(--meringue); font-weight: 700; }
-.stats .muted { color: var(--buttercream) !important; }
-@media (hover: hover) { .stats > *:hover { transform: translateY(-6px) !important; box-shadow: 0 26px 46px -24px rgb(44 63 112 / .7) !important; } }
+.stats .t-stat { font-family: var(--serif); color: var(--gold-hi); font-weight: 600; }
+.stats .muted { color: var(--sand) !important; }
+@media (hover: hover) { .stats > *:hover { transform: translateY(-6px) !important; box-shadow: 0 26px 46px -24px rgb(230 184 92 / .4) !important; } }
+
+/* taps: no hover-only effects on touch screens (iPhone withholds the click when a tap changes the page) */
+a, button, .btn, label, summary { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+@media (hover: none) { .btn::before { display: none !important; } .btn:hover { transform: none !important; } }
+#cform, [id] { scroll-margin-top: calc(var(--nav, 72px) + 12px); }
