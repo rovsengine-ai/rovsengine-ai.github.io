@@ -113,7 +113,7 @@ a, button, .btn, label, summary { touch-action: manipulation; -webkit-tap-highli
 
 /* premium finish: a faint cool glow at the top like the logo's backdrop, brushed-metal heading shine */
 body { background: radial-gradient(120% 70% at 50% -10%, #232833 0%, #0d0f12 60%) fixed, #0d0f12; }
-.hero h1, .hero .t-h1 { background: linear-gradient(180deg, #ffffff 0%, #dfe3e8 45%, #9ea5af 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero h1, .hero .t-h1 { color: #eef0f3; text-shadow: 0 1px 0 rgb(255 255 255 / .25), 0 18px 40px rgb(0 0 0 / .45); }
 .btn:not(.btn--secondary) { color: #0d0f12 !important; box-shadow: 0 10px 30px -10px rgb(201 206 214 / .45), inset 0 1px 0 rgb(255 255 255 / .9), inset 0 -1px 0 rgb(0 0 0 / .15) !important; }
 .card--plan, #cform, .rw, .stats > * { background: linear-gradient(160deg, #222731 0%, #171a20 100%) !important; }
 

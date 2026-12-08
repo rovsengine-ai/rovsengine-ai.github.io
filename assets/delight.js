@@ -28,7 +28,7 @@
 
   // hero headline: one blur-rise (text stays whole so the Hindi switch still works)
   const h1 = document.querySelector('.hero h1');
-  if (h1 && !reduce) h1.classList.add('dl-word');
+  // the headline keeps the site's own line-rise entrance only (a second animation made it flicker)
 
   // reveals
   if (!reduce && 'IntersectionObserver' in window) {
