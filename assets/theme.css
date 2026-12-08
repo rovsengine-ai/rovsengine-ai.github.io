@@ -1,0 +1,103 @@
+/* Dessert theme: Meringue page, Blueberry structure, Strawberry focus, Buttercream soft cards. Linked last on every page. */
+:root {
+  --meringue: #e8ebed;     /* page background; text inside Blueberry/Strawberry */
+  --blueberry: #2c3f70;    /* nav, footer, text on light, deep cards */
+  --strawberry: #a5231c;   /* CTAs, badges, focal boxes, links on light */
+  --buttercream: #c8d4e5;  /* soft cards, dividers, borders, hover */
+  --box-shadow: 0 14px 34px -18px rgb(44 63 112 / .45);
+
+  --p-bg: var(--meringue); --p-surface: var(--buttercream); --p-ink: var(--blueberry); --p-muted: var(--blueberry);
+  --p-accent: var(--strawberry); --p-accent-ink: var(--meringue); --p-action: var(--strawberry); --p-action-ink: var(--meringue);
+  --p-inv-bg: var(--blueberry); --p-inv-surface: var(--blueberry); --p-inv-ink: var(--meringue); --p-inv-muted: var(--buttercream);
+  --p-inv-accent: var(--meringue); --p-inv-accent-ink: var(--blueberry); --p-inv-action: var(--strawberry); --p-inv-action-ink: var(--meringue);
+  --ground-bg: var(--buttercream); --ground-surface: var(--buttercream); --ground-ink: var(--blueberry); --ground-muted: var(--blueberry); --ground-accent: var(--strawberry);
+  --glass: var(--buttercream); --glass-line: var(--buttercream); --glass-shadow: var(--box-shadow);
+}
+body { background: var(--meringue); color: var(--blueberry); }
+a:not(.btn) { color: var(--strawberry); }
+strong, b { color: var(--strawberry); }
+hr, .section + .section { border-color: var(--buttercream); }
+
+/* Blueberry structure: navbar, policy-page header, footer */
+.nav, .nav.dl-scrolled, body > header, .footer {
+  --bg: var(--blueberry); --surface: var(--blueberry); --ink: var(--meringue); --muted: var(--buttercream);
+  --accent: var(--meringue); --action: var(--strawberry); --action-ink: var(--meringue);
+  --line: rgb(200 212 229 / .3); --line-strong: rgb(200 212 229 / .5);
+  background: var(--blueberry) !important; color: var(--meringue) !important;
+}
+:is(.nav, body > header, .footer) :is(a:not(.btn), p, span, h2, h3, h4, li, small, b, strong) { color: inherit; }
+.nav .lang button[aria-pressed="true"] { background: var(--meringue); color: var(--blueberry); }
+
+/* Blueberry deep cards: plans, nav menus, the order-screen mockup */
+.card--plan, .nav__menu, .nav__panel, .rw, .pp__brief, .stats > * {
+  --bg: var(--blueberry); --surface: var(--blueberry); --card: var(--blueberry);
+  --ink: var(--meringue); --muted: var(--buttercream); --accent: var(--meringue); --accent-ink: var(--blueberry);
+  --action: var(--strawberry); --action-ink: var(--meringue);
+  --line: rgb(200 212 229 / .3); --line-strong: rgb(200 212 229 / .5);
+  background: var(--blueberry) !important; color: var(--meringue) !important;
+  border: 1px solid var(--buttercream) !important; box-shadow: var(--box-shadow);
+}
+/* Strawberry focal box: the featured plan */
+.card--plan.is-featured { --bg: var(--strawberry); --card: var(--strawberry); --action: var(--meringue); --action-ink: var(--strawberry); background: var(--strawberry) !important; }
+:is(.card--plan, .nav__menu, .rw, .pp__brief, .stats > *) :is(h1, h2, h3, h4, p, b, strong, li, span, small, a:not(.btn), svg) { color: inherit; }
+
+/* Buttercream soft cards: form, FAQ, policy info boxes, plain cards */
+.card:not(.card--open):not(.card--plan), #cform, .faq__items details, .kv, .box {
+  --bg: var(--buttercream); --surface: var(--meringue); --card: var(--buttercream);
+  --ink: var(--blueberry); --muted: var(--blueberry); --accent: var(--strawberry); --accent-ink: var(--meringue);
+  --action: var(--strawberry); --action-ink: var(--meringue);
+  --line: rgb(44 63 112 / .18); --line-strong: rgb(44 63 112 / .32);
+  background: var(--buttercream) !important; color: var(--blueberry) !important;
+  border: 1px solid rgb(44 63 112 / .18) !important; box-shadow: var(--box-shadow);
+}
+.kv span { color: var(--blueberry) !important; }
+.faq__items details:hover { background: var(--meringue) !important; }
+
+/* mock order window details */
+.rw__bar, .rw__bar b, .rw__main h4, .rw__row span, .rw__rate small, .rw__nav span, .pp__brief span { color: var(--buttercream) !important; }
+.rw__row b, .rw__rate b { color: var(--meringue) !important; }
+.rw__rate, .rw__row { background: rgb(200 212 229 / .12) !important; box-shadow: 0 0 0 1px rgb(200 212 229 / .25) !important; }
+.rw__rate em, .rw__tag { color: var(--meringue) !important; background: rgb(200 212 229 / .2) !important; }
+.rw__nav span.on, .rw__tag--new { background: var(--strawberry) !important; color: var(--meringue) !important; }
+.rw__bar i { background: var(--buttercream); }
+.pp__brief span::before { background: var(--strawberry); }
+
+/* buttons: Strawberry CTAs, Buttercream-outlined secondary */
+.btn, .btn--primary { background: var(--strawberry); color: var(--meringue) !important; border-color: var(--strawberry); }
+.btn--primary:hover { background: color-mix(in oklab, var(--strawberry) 85%, var(--blueberry)); }
+.btn--secondary { background: var(--meringue) !important; color: var(--blueberry) !important; border: 1px solid var(--blueberry) !important; }
+.btn--secondary:hover { background: var(--buttercream) !important; }
+.card--plan.is-featured .btn--primary { background: var(--meringue); color: var(--strawberry) !important; }
+.pp__brief .go { background: var(--strawberry); color: var(--meringue); }
+
+/* form fields */
+#cform :is(input:not([type="checkbox"]), textarea, select) { background: var(--meringue) !important; color: var(--blueberry) !important; border-color: var(--blueberry) !important; }
+#cform .tel span { background: var(--meringue); color: var(--blueberry) !important; border-color: var(--blueberry); }
+#cform .chips label { background: var(--meringue); color: var(--blueberry); border-color: var(--blueberry); }
+#cform .chips label:hover { background: var(--buttercream); }
+#cform .chips label:has(input:checked) { background: var(--strawberry); color: var(--meringue); border-color: var(--strawberry); }
+#cform .field__error { color: var(--strawberry) !important; }
+:focus-visible { outline-color: var(--strawberry); }
+.dl-progress { background: var(--strawberry); }
+.dl-aurora i:nth-child(1) { background: var(--buttercream); } .dl-aurora i:nth-child(2) { background: var(--strawberry); } .dl-aurora i:nth-child(3) { background: var(--buttercream); }
+
+/* Bold lettering: Creepster (Google Fonts, linked in each page head) */
+:root { --font-bold: "Creepster", "Finger Paint", cursive; }
+h1, h2, h3, h4, h5, h6, .t-h1, .t-h2, .t-h3, .t-card, strong, b,
+header > a, .btn, .pp__brief .go, .pp__phone header, .rw__rate em, .rw__tag {
+  font-family: var(--font-bold) !important; font-weight: 400 !important;
+  letter-spacing: .015em !important; line-height: 1.25; font-synthesis: none;
+}
+:is(h1, .t-h1) { font-size: calc(var(--t-h1, 28px) * 1.04); word-spacing: .06em; }
+:is(h2, .t-h2) { font-size: calc(var(--t-h2, 18px) * 1.05); word-spacing: .05em; }
+:is(h3, h4, h5, h6, .t-card), strong, b { font-size: 1.08em; }
+.btn { font-size: 1.05em; letter-spacing: .03em !important; }
+/* a soft edge keeps thin script strokes crisp on both grounds */
+:is(h1, h2, .t-h1, .t-h2) { text-shadow: 0 1px 0 rgb(255 255 255 / .35); }
+:is(.card, #cform, .faq__items details, .stats > *, .kv, .rw, .pp__brief, .btn--primary, header) :is(h1, h2, h3, h4, strong, b, a, *) { text-shadow: 0 1px 1px rgb(0 0 0 / .18); }
+
+/* Body text: Satoshi variable (Indian Type Foundry, ITF Free Font License), local file */
+@font-face { font-family: "Satoshi"; src: url("fonts/Satoshi-Variable.ttf") format("truetype"); font-weight: 300 900; font-style: normal; font-display: swap; }
+:root { --font-text: "Satoshi", system-ui, -apple-system, "Segoe UI", sans-serif; --font-display: var(--font-text); }
+body, input, textarea, select, button { font-family: var(--font-text); }
+html[lang="hi"] body { font-family: "Satoshi", "Noto Sans Devanagari", "Nirmala UI", sans-serif; }
