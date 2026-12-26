@@ -14,9 +14,12 @@
 <meta property="og:image" content="https://rovsengine-ai.github.io/og.png?v=3">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/logo-64.png" type="image/png"><link rel="apple-touch-icon" href="img/logo-512.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Anek+Devanagari:wght@400..600&family=Anek+Kannada:wght@400..600&display=swap" rel="stylesheet">
+<link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/geist-latin-ext.woff2) format('woff2'); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Geist'; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/geist-latin.woff2) format('woff2'); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+</style>
+<script>window.indic=l=>{if(window.indicOn||!/^(hi|kn)$/.test(l))return;window.indicOn=1;const k=document.createElement("link");k.rel="stylesheet";k.href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400..600&family=Anek+Kannada:wght@400..600&display=swap";document.head.append(k)};try{indic(localStorage.getItem("rp_lang")||(navigator.language||"").slice(0,2).toLowerCase())}catch(e){}</script>
 <style>
 :root{--bg:#2A1617;--line:rgba(255,236,214,.17);--line2:rgba(255,236,214,.3);--gold:#FE7F42;--gold-hi:#FFFB97;--ink:#FFF4E6;--muted:#d9bfb3;--dim:#d9bfb3;--ruby:#B32C1A;--ok:#14713a;--white:#FFF8EE;--grad:linear-gradient(115deg,#fff 20%,#FFFB97);--ease:cubic-bezier(.22,1,.36,1);--sans:'Geist','Anek Devanagari','Anek Kannada','Kohinoor Devanagari','Kannada Sangam MN','Noto Sans Devanagari','Noto Sans Kannada',system-ui,-apple-system,'Segoe UI',sans-serif;--serif:var(--sans)}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -394,6 +397,15 @@ html[lang=hi] .mid h1{font-size:clamp(38px,5.4vw,78px)}html[lang=kn] .mid h1{fon
 .d2 li .i{color:#B32C1A}
 @media(max-width:900px){.show .glow{order:-1}}
 @media(max-width:560px){.d1{min-height:640px}.d1 img{top:auto;bottom:40px;width:100%;height:440px;object-position:50% 70%;-webkit-mask:linear-gradient(transparent 8%,#000 40%,#000 78%,transparent);mask:linear-gradient(transparent 8%,#000 40%,#000 78%,transparent)}.d1 p{max-width:none}}
+/* 3D phones */
+.p3d{transform-style:preserve-3d;will-change:transform}
+.p3d>.edge,.p3d>.back{position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.p3d>.edge{background:#2b1a1a;box-shadow:inset 0 0 0 1px rgba(255,226,196,.26)}
+.p3d>.back{transform:translateZ(-15px) rotateY(180deg);backface-visibility:hidden;display:grid;place-items:center;background:radial-gradient(90% 60% at 30% 10%,#6d2b2c,transparent 70%),#2a1012;box-shadow:inset 0 0 0 2px rgba(255,226,196,.2)}
+.p3d>.back img{border-radius:50%;box-shadow:0 0 0 1px rgba(255,226,196,.35)}
+.p3d>.screen{transform:translateZ(1px);backface-visibility:hidden}.p3d.phone::after{transform:translateZ(2px);backface-visibility:hidden}
+.fan .phone{animation:none;transform-origin:50% 70%}
+.js .door.rv{transform:none;transition:opacity .7s var(--ease)}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}.a-graph path{stroke-dashoffset:0}html{scroll-behavior:auto}}
 @media(prefers-reduced-transparency:reduce){.pill{background:#4a221e;backdrop-filter:none}header.top::before{background:#2A1617;backdrop-filter:none}}
 html[lang=hi] #rzpBox .rzp-me .me-url::before{content:"या लिंक से पेमेंट करें: "}html[lang=kn] #rzpBox .rzp-me .me-url::before{content:"ಅಥವಾ ಲಿಂಕ್ ಮೂಲಕ ಪಾವತಿಸಿ: "}
@@ -543,7 +555,7 @@ html[lang=hi] #rzpBox .rzp-me .me-url::before{content:"या लिंक स�
 
   /* sample apps by business */
   const tabs = $$('.kind'), sets = $$('.set'), panes = $$('#demo .pane');
-  const pick = i => { tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; sets[k].classList.toggle('on', on); panes[k].classList.toggle('on', on); });
+  const pick = i => { tabs.forEach((t, k) => { const on = k === i; t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; sets[k].classList.toggle('on', on); }); const show = () => panes.forEach((p, k) => p.classList.toggle('on', k === i)); if (window.turnPhone) window.turnPhone(show); else show();
     const t = tabs[i], b = t.parentElement; if (b.scrollWidth > b.clientWidth) b.scrollTo({left: t.offsetLeft - (b.clientWidth - t.offsetWidth) / 2, behavior: 'smooth'}); };
   tabs.forEach((t, i) => { t.addEventListener('click', () => pick(i)); t.addEventListener('keydown', e => { const d = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[e.key]; if (!d) return; e.preventDefault(); const n = (i + d + tabs.length) % tabs.length; pick(n); tabs[n].focus({preventScroll: true}); }); });
 
@@ -646,8 +658,50 @@ float n=fract(sin(dot(gl_FragCoord.xy,vec2(12.99,78.23)))*43758.5);gl_FragColor=
       else m.addedNodes.forEach(walk);
     }
   }).observe(document.body, {subtree: true, childList: true, characterData: true});
-  document.querySelectorAll('.lang-tg select').forEach(x => x.addEventListener('change', () => { lang = SHORT[x.value] ? x.value : 'en'; try { localStorage.setItem('rp_lang', lang); } catch (e) {} apply(); }));
+  document.querySelectorAll('.lang-tg select').forEach(x => x.addEventListener('change', () => { lang = SHORT[x.value] ? x.value : 'en'; indic(lang); try { localStorage.setItem('rp_lang', lang); } catch (e) {} apply(); }));
   apply();
+})();
+</script>
+<script>
+/* 3D phones and cards: springs, only running while something still has to move */
+(() => {
+  'use strict';
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const items = [], mouse = matchMedia('(hover:hover) and (pointer:fine)').matches; let raf = 0, last = 0, mx = 0, my = 0;
+  const lim = (v, a, b) => Math.max(a, Math.min(b, v));
+  const add = (el, o) => { const it = Object.assign({el, x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, k: 70, c: 15, seen: true}, o); if (it.from) [it.x, it.y] = it.from;
+    if (it.thick) { el.classList.add('p3d'); for (let i = 1; i < 5; i++) { const e = document.createElement('i'); e.className = 'edge'; e.style.transform = `translateZ(${-i * 3.5}px)`; el.prepend(e); } }
+    if (it.back) { const b = document.createElement('i'); b.className = 'back'; b.innerHTML = '<img src="img/logo-96.webp" alt="" width="64" height="64">'; el.prepend(b); }
+    items.push(it); new IntersectionObserver(([e]) => { it.seen = e.isIntersecting; wake(); }, {rootMargin: '80px'}).observe(it.box || el); return it; };
+  const tick = t => { raf = 0; const dt = Math.min(.034, (t - last) / 1000 || .016); last = t; let busy = false;
+    for (const it of items) if (it.seen) it.aim(it);
+    for (const it of items) { if (!it.seen) continue;
+      for (let n = 0; n < 2; n++) { const d = dt / 2; it.vx += ((it.tx - it.x) * it.k - it.vx * it.c) * d; it.vy += ((it.ty - it.y) * it.k - it.vy * it.c) * d; it.x += it.vx * d; it.y += it.vy * d; }
+      if (Math.abs(it.tx - it.x) + Math.abs(it.ty - it.y) + Math.abs(it.vx) + Math.abs(it.vy) > .03) busy = true; else { it.x = it.tx; it.y = it.ty; it.vx = it.vy = 0; }
+      it.el.style.transform = `perspective(${it.p || 1500}px) rotateX(${it.x.toFixed(2)}deg) rotateY(${it.y.toFixed(2)}deg)`; if (it.each) it.each(it); }
+    if (busy) raf = requestAnimationFrame(tick); };
+  const wake = () => { if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+  /* where the box is on screen: 1 = just below, 0 = centred, -1 = above. Reads the untilted parent. */
+  const pos = el => { const r = el.getBoundingClientRect(); return lim((r.top + r.height / 2 - innerHeight / 2) / innerHeight, -1, 1); };
+  addEventListener('scroll', wake, {passive: true}); addEventListener('resize', wake);
+  if (mouse) addEventListener('pointermove', e => { mx = e.clientX / innerWidth * 2 - 1; my = e.clientY / innerHeight * 2 - 1; wake(); }, {passive: true});
+  const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+  /* three phones stand up as you scroll to them */
+  const fan = $('.fan');
+  if (fan) $$('.fan .phone').forEach((el, n) => { const a = [24, 0, -24][n]; add(el, {thick: 1, box: fan, from: [62, a * 2.6], k: [34, 44, 30][n], c: [9.5, 11, 9][n],
+    aim: i => { const s = lim(pos(fan) + .02, 0, .62) / .62; i.tx = 4 + s * 26 - my * 4; i.ty = a * (1 - s * .35) + mx * 9; }}); });
+  /* picking a business turns the phone round; the screen changes while its back is to you */
+  const demo = $('#demo');
+  if (demo) { let turn = 0, next = null; const box = demo.parentElement;
+    const d = add(demo, {thick: 1, back: 1, box, k: 52, c: 11.5, aim: i => { const s = pos(box); i.ty = turn + mx * 9 + s * 30; i.tx = -my * 4 + s * 10; },
+      each: i => { if (next && Math.cos(i.y * Math.PI / 180) < -.1) { next(); next = null; } }});
+    window.turnPhone = f => { if (!d.seen) return f(); if (!next) turn += 360; next = f; wake(); }; }
+  /* the two cards swing up into place, then lean towards the mouse */
+  $$('.door').forEach((el, n) => { let hx = 0, hy = 0, up = el.classList.contains('in'); add(el, {p: 1300, k: 90, c: 15, from: up ? [0, 0] : [-20, n ? -16 : 16], aim: i => { up = up || el.classList.contains('in'); i.tx = up ? hx : -20; i.ty = up ? hy : n ? -16 : 16; }});
+    if (!mouse) return;
+    el.addEventListener('pointermove', e => { const r = el.getBoundingClientRect(); hy = ((e.clientX - r.left) / r.width - .5) * 7; hx = -((e.clientY - r.top) / r.height - .5) * 6; wake(); });
+    el.addEventListener('pointerleave', () => { hx = hy = 0; wake(); }); });
+  wake();
 })();
 </script>
 </body>
