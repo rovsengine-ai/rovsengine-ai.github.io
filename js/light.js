@@ -50,7 +50,11 @@ void main(){
   const U = n => gl.getUniformLocation(pr, n), uR = U('r'), uT = U('t'), uS = U('s'), uM = U('m'), uE = U('e');
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches, hero = document.querySelector('.hero'), foot = document.querySelector('footer');
   let raf = 0, last = 0, clock = 12, was = scrollY, push = 0, mx = 0, my = 0, tx = 0, ty = 0, H = 1, a = 1e6, b = 1e6;
-  const draw = () => { const y = scrollY; gl.uniform1f(uT, clock); gl.uniform1f(uS, y / H); gl.uniform2f(uM, mx, my); gl.uniform2f(uE, (a - y) / H, (b - y) / H); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+  /* the page colour follows the light at the bottom edge, so nothing pale shows under the address bar */
+  let tone = '';
+  const under = y => { const b1 = (a - y) / H, b2 = (b - y) / H, st = (p, q, v) => { v = Math.max(0, Math.min(1, (v - p) / (q - p))); return v * v * (3 - 2 * v); }, ft = st(b2 - .16, b2, 1), lit = st(b1 - .42, b1 + .02, 1) * (1 - ft), mix = (p, q, k) => p.map((v, i) => v + (q[i] - v) * k), q8 = v => Math.round(v * 10) / 10;
+    const col = 'rgb(' + mix(mix([42, 126, 224], [26, 44, 98], q8(ft)), [206, 232, 255], q8(lit)).map(Math.round) + ')'; if (col !== tone) { tone = col; document.documentElement.style.backgroundColor = col; } };
+  const draw = () => { const y = scrollY; gl.uniform1f(uT, clock); gl.uniform1f(uS, y / H); gl.uniform2f(uM, mx, my); gl.uniform2f(uE, (a - y) / H, (b - y) / H); gl.drawArrays(gl.TRIANGLES, 0, 3); if (hero && foot) under(y); };
   const size = () => { const W = c.clientWidth; H = c.clientHeight || 1; const top = el => el.getBoundingClientRect().top + scrollY; if (hero) a = top(hero) + hero.offsetHeight; if (foot) b = top(foot);
     const k = 300 / Math.max(W, H), w = Math.max(2, W * k | 0), h = Math.max(2, H * k | 0); if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); gl.uniform2f(uR, w, h); } draw(); };
   const tick = now => { raf = 0; if (document.hidden) return; raf = requestAnimationFrame(tick); const e = Math.min(now - last, 100) / 1000; last = now; const v = Math.min(3, Math.abs(scrollY - was) / Math.max(e, .008) / 900); was = scrollY; push += (v - push) * Math.min(1, e * 4); clock += e * (1 + push * 1.6); /* scrolling stirs the light */ const k = Math.min(1, e * 2.5); mx += (tx - mx) * k; my += (ty - my) * k; draw(); };
